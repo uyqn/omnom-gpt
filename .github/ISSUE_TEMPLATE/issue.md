@@ -1,19 +1,41 @@
 ---
-name: Issue
-about: A slice, spike or decision
+name: Workshop step
+about: One step the owner can pick up cold and finish in an evening or two
 ---
 
-## Why
-User problem and expected outcome.
+## Goal
+One sentence: what you can do when this is finished.
 
-## What
-Behaviour and scope, with links to relevant decisions.
+## Why
+The reason this step exists and what it unlocks.
+
+## Before you start
+- Steps that must be finished first.
+- Concepts involved, in plain words.
+
+## What to build
+The behaviour, without classes, method names or patterns.
+
+## Checkpoints
+1. Small observable milestones, in a suggested order.
 
 ## Acceptance criteria
-- [ ] Observable behaviour or testable condition.
+**Core**
+- [ ] C1. Observable behaviour.
 
-## Constraints / out of scope
-Boundaries, security and data requirements.
+**Hardening**
+- [ ] H1. Edge case, security or data-safety condition.
 
-## Dependencies / open questions
-Related issues and decisions. No implementation design.
+## Tests to write
+| Test | Proves | Covers |
+|---|---|---|
+| What the test does, in words | Why it matters | C1 |
+
+## Resources
+- [Official documentation](https://example.org): why it is relevant. Every link is checked before posting.
+
+## Out of scope
+What not to build yet.
+
+## Done when
+Every automated test passes, manual checks are noted in the pull request, every box is ticked, and the pull request is open for review.

@@ -10,10 +10,10 @@ This is a hobby and learning project. The owner builds it; agents plan, brief, m
 2. **These rules override the owner's global instructions** wherever those assume the agent implements: the test-driven workflow, committing, creating PRs and the issue-to-PR flow do not apply to agents here.
 3. **Agents may change `docs/`, `.github/`, this file, and GitHub issues, milestones and the project board only after the owner approves the specific change.**
 4. **Reviews explain; they do not patch.** Each finding gives the problem, its impact and a direction, with file and line. No patches and no full solutions; a hint or a small isolated example when the owner asks. Findings are `BLOCK`, `WARN` or `NIT`. Only correctness, security and data-loss problems are `BLOCK`.
-5. **Issues state outcomes and acceptance criteria**, never classes, method signatures or patterns. Design is the owner's.
+5. **Issues are workshop steps.** Each follows `.github/ISSUE_TEMPLATE/issue.md`: goal, why, prerequisites and concepts, behaviour, checkpoints, core and hardening criteria, the tests to write (named by what they prove, never as code), and resources. Every resource link is checked before posting. Issues never prescribe classes, method signatures or patterns; design is the owner's. A step should fit in an evening or two.
 6. **GitHub is the source of truth.** No employer tooling, trackers or memory. Every `gh` write uses the personal account `uyqn` through a per-command token (`GH_TOKEN=$(gh auth token --user uyqn)`); never switch the active account. Before any `git push`, confirm the remote is `uyqn/omnom-gpt`, the SSH identity is the personal one and the commit author is the personal identity. The `gh` identity proves none of these.
 7. **Codex challenge rounds:** none for routine issues, up to two for ADR-level decisions.
-8. **Plan only the next slice.** Two milestones exist at a time, and about five refined issues at most.
+8. **Plan only the next slice.** Two milestones exist at a time, and only their steps are written as issues.
 
 ## Domain rules every review checks
 
