@@ -4,49 +4,54 @@
 
 Make everyday food logging effortless without giving up transparency, user control or nutritional accuracy. A meal discussed with an AI assistant should not have to be entered again in a calorie tracker.
 
-First users: the owner and his partner. It is a hobby and learning project; commercial use is a later option, not a goal of v0.
+First users: the owner and his partner. It is a hobby and learning project; commercial use is a later option, not a goal of the first MVP.
 
 ## Journeys
 
-| | Journey | In v0 |
+| | Journey | When |
 |---|---|---|
-| A | **Conversation to diary.** Cook with an assistant, then "save this as a recipe and log one portion". Tomorrow: "log 350 g of yesterday's congee". | Yes, this is v0 |
-| B | **Photo logging** in the app, with an editable estimate. | Last; assistants can already read a photo and log it |
-| C | **Packaged groceries** by barcode, with label photo or manual entry as fallback. | Later |
-| D | **Goals and feedback**: calorie and macro targets, remaining budget, weight trend. | Later |
+| B | **Photo and text logging** in the app, with an editable estimate. | First MVP, slice 3 |
+| C | **Packaged groceries** by barcode, with manual entry as fallback. | First MVP, slice 4 |
+| D | **Goals and feedback**: calorie and macro targets, remaining budget, weight trend. | First MVP, slices 2 and 6 |
+| A | **Conversation to diary.** Cook with an assistant, then "save this as a recipe and log one portion". Tomorrow: "log 350 g of yesterday's congee". | After the switch from Cal AI |
 | E | **Household meal planning**: shared plan, pantry and shopping list, private diaries. | Much later |
 
-## v0: MCP-first
+## First MVP: replace Cal AI
 
-The AI assistant is the user interface. The backend exposes authenticated MCP tools for the diary, recipes and Norwegian foods, and the app adds one read-only day page. The PWA for logging by hand comes after that.
+A mobile-first PWA the owner and his partner can use instead of Cal AI. It is built as six slices, each deployed and usable on a phone:
 
-**Exit test:** the owner logs only in OmnomGPT for 14 consecutive days.
+1. **Walking skeleton** — deployed backend, database, login for two invited adults, empty day page.
+2. **Manual diary** — add, edit and delete meals with explicit values; day totals against typed-in targets.
+3. **Photo and text estimate** — an AI draft the user corrects and saves.
+4. **Barcode** — scan, product lookup, amount, log; manual fallback.
+5. **Food search** — Matvaretabellen.
+6. **Weight log and calculated goals.**
+
+The owner switches from Cal AI when all six are done.
+
+**Exit test:** after the switch, the owner logs only in OmnomGPT for 14 consecutive days.
+
+## After the switch
+
+MCP tools for AI assistants (journey A), starting with the feasibility spike in issue #1, then recipes. This starts after the switch and no earlier than February 2027, when the owner has personal assistant accounts.
 
 ## Decisions
 
 | Topic | Decision | Status |
 |---|---|---|
-| v0 shape | MCP-first, as above | Decided |
-| Backend | Java + Quarkus, one deployable, REST and MCP as thin adapters over the same services | Decided |
+| First MVP | Cal AI replacement as a PWA; MCP after the switch | Decided 2026-12-02, replacing the earlier MCP-first plan |
+| Switch point | After all six slices | Decided |
+| Backend | Java + Quarkus, one deployable; REST now, MCP later as a second thin adapter over the same services | Decided |
 | Database | PostgreSQL | Decided |
-| Frontend | React + TypeScript PWA | Decided, built later |
+| Frontend | React + TypeScript PWA | Decided |
 | Who builds | The owner writes all code, tests and spikes | Decided |
-| First MCP clients | Claude Code and Codex CLI locally, MCP Inspector for debugging, test data only | Decided |
-| ChatGPT and Claude apps | Tested on personal accounts from February 2027; write access on personal ChatGPT plans is unconfirmed | Open |
-| Identity provider | Decided by the first spike; leaning towards a hosted provider | Open |
-| Hosting | Decided after the spike | Open |
-| Food data | Matvaretabellen first, subject to a licence check; branded products later | Open |
+| Hosting | Decided in the first issue | Open |
+| Login provider | Decided in the first issue; must be able to authorize MCP clients later | Open |
+| AI model for estimates | Decided in slice 3, after measuring against weighed meals | Open |
+| Food data | Matvaretabellen for generic foods and one branded-product source for barcodes, each subject to a licence check | Open |
+| ChatGPT and Claude apps | Write access on personal ChatGPT plans is unconfirmed; tested after the switch | Open |
 
-## Order of work
-
-1. **M0 Feasibility** — an OAuth-protected MCP tool works from real clients; identity provider chosen.
-2. **M1 Diary over MCP** — log a meal, read the day, search Norwegian foods and log by weight.
-3. Recipes (journey A complete) and a first deployment.
-4. Read-only day page, then PWA logging and barcode.
-5. Goals and weight.
-6. In-app photo recognition.
-
-Only the current and next milestone exist in GitHub. Later steps are refined when they become next.
+Only the current and next milestone exist in GitHub. Later slices are refined when they become next.
 
 ## Nutrition rules
 
@@ -55,6 +60,6 @@ Only the current and next milestone exist in GitHub. Later steps are refined whe
 - Every diary entry keeps its own nutrition snapshot and says where its values came from: a food database, a label, values supplied by an assistant, or an estimate.
 - History is stable: updating a food or recipe never changes an earlier day.
 
-## Not in v0
+## Not in the first MVP
 
-Billing, household features, native mobile, Apple Health, adaptive targets, micronutrients, units beyond grams and servings, and more than one food data source.
+MCP, recipes, billing, household features, native mobile, Apple Health, adaptive targets, micronutrients, offline support, and units beyond grams and servings.
