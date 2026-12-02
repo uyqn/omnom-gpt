@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(/server/**)",
+      "Write(/server/**)",
+      "Edit(/client/**)",
+      "Write(/client/**)"
+    ]
+  }
+}
