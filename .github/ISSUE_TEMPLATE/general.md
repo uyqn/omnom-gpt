@@ -1,6 +1,10 @@
 ---
-name: Workshop step
+name: General
 about: One step the owner can pick up cold and finish in an evening or two
+title: ''
+labels: ''
+assignees: uyqn
+
 ---
 
 ## Goal
