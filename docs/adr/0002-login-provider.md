@@ -45,4 +45,4 @@ Revisit this decision if any of these happen:
 
 ## 5. Status
 
-Proposed.
+Accepted 2026-12-04.
