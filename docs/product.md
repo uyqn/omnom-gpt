@@ -45,8 +45,9 @@ MCP tools for AI assistants (journey A), starting with the feasibility spike in 
 | Database | PostgreSQL | Decided |
 | Frontend | React + TypeScript PWA | Decided |
 | Who builds | The owner writes all code, tests and spikes | Decided |
-| Hosting | Decided in the first issue | Open |
-| Login provider | Decided in the first issue; must be able to authorize MCP clients later | Open |
+| Hosting | Google Cloud Run with a Neon PostgreSQL database; applied at the first deployment ([ADR-0001](adr/0001-hosting.md)) | Decided 2026-12-04 |
+| Login provider | Auth0, with Keycloak for local development ([ADR-0002](adr/0002-login-provider.md)) | Decided 2026-12-04 |
+| Licence | No licence; all rights reserved for now | Decided 2026-12-04 |
 | AI model for estimates | Decided in slice 3, after measuring against weighed meals | Open |
 | Food data | Matvaretabellen for generic foods and one branded-product source for barcodes, each subject to a licence check | Open |
 | ChatGPT and Claude apps | Write access on personal ChatGPT plans is unconfirmed; tested after the switch | Open |
