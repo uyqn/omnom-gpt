@@ -31,7 +31,7 @@ Commit messages follow [Conventional Commits](https://www.conventionalcommits.or
 ## Pull requests
 
 - Changes reach `main` only through a pull request. Do not push to `main` directly.
-- **A red pull request is not merged.** The `build` check must be green first.
+- **A red pull request is not merged.** Every check on the pull request must be green first.
 - Fill in the pull request template: what changed, why, and how it was tested.
 - Link the issue with `Closes #<number>`.
 - A change that touches only Markdown files or `docs/` skips the code checks. That is expected.
