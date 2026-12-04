@@ -5,11 +5,11 @@ OmnomGPT is a hobby and learning project. The owner writes the application code;
 ## Setup
 
 1. Clone the repository: `git clone git@github.com:uyqn/omnom-gpt.git`
-2. There is nothing to install yet. The backend (`server/`) and the frontend (`client/`) arrive in later steps, and this section will list their tools then.
+2. Install the prerequisites listed under [Run locally](../README.md#run-locally) in the README: JDK 25 and a running Docker-compatible runtime. The frontend (`client/`) arrives in a later step.
 
 ## Running the checks locally
 
-There are no local checks yet. When the backend and frontend exist, the commands to build, test and lint each of them will be listed here. They are the same commands the pipeline runs.
+For the backend, run `./gradlew build` from the `server/` folder. It compiles, runs the tests and checks formatting, and it is the same command the pipeline runs. `./gradlew spotlessApply` fixes formatting violations.
 
 ## How work is organised
 
@@ -31,10 +31,11 @@ Commit messages follow [Conventional Commits](https://www.conventionalcommits.or
 ## Pull requests
 
 - Changes reach `main` only through a pull request. Do not push to `main` directly.
-- **A red pull request is not merged.** The `build` check must be green first.
+- **A red pull request is not merged.** Every check on the pull request must be green first.
 - Fill in the pull request template: what changed, why, and how it was tested.
 - Link the issue with `Closes #<number>`.
 - A change that touches only Markdown files or `docs/` skips the code checks. That is expected.
+- Never commit secrets such as tokens, passwords or keys. GitHub's secret scanning and push protection are not available on this repository's plan, so nothing stops a secret from being pushed.
 
 ## Reviews
 

@@ -52,14 +52,7 @@ The first MVP is built as six slices. Each one is usable on a phone before the n
 
 Tools for AI assistants over MCP, and recipes, come after the switch. Progress is tracked on the [project board](https://github.com/users/uyqn/projects/5).
 
-## Tech stack
-
-| Part | Choice |
-|---|---|
-| Backend | Java and Quarkus, one deployable |
-| Database | PostgreSQL |
-| Frontend | React and TypeScript, built with Vite, installable as a PWA |
-| Pipeline | GitHub Actions, Dependabot and Codecov |
+## Repository layout
 
 The repository is a monorepo. The two applications arrive with slice 1:
 
@@ -80,9 +73,27 @@ These hold everywhere in the application:
 - **History is stable.** Updating a food or recipe never changes an earlier day.
 - **The backend does the arithmetic.** Assistants identify foods and amounts; totals are calculated from stored values.
 
-## Getting started
+## Run locally
 
-There is no application code yet, so there is nothing to install or run. The setup steps will be added here and in the contributor guide as the backend and frontend land.
+Only the backend exists so far. The frontend arrives in a later step.
+
+**Prerequisites**
+
+- JDK 25. [Eclipse Temurin](https://adoptium.net/) is what the pipeline uses.
+- Docker, or a compatible runtime such as Colima or Podman, running. Quarkus starts a throwaway PostgreSQL container for development and for tests, so no database needs to be installed or configured.
+
+**Commands**
+
+Run these from the `server/` folder.
+
+| Command | What it does |
+|---|---|
+| `./gradlew quarkusDev` | Starts the backend in dev mode on `http://localhost:8080`, with live reload and its own PostgreSQL. |
+| `./gradlew build` | Compiles, runs the tests and checks formatting. This is what the pipeline runs. |
+| `./gradlew test` | Runs only the tests. |
+| `./gradlew spotlessApply` | Fixes formatting. |
+
+To check that the backend is up and can reach its database, open `http://localhost:8080/q/health/ready`. It answers `UP` with a database check, or `DOWN` with HTTP 503 when the database is unreachable.
 
 ## Contributing
 
