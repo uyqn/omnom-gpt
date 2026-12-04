@@ -8,3 +8,12 @@ updates:
       actions:
         patterns:
           - '*'
+
+  - package-ecosystem: gradle
+    schedule:
+      interval: weekly
+    directory: /server
+    groups:
+      quarkus:
+        patterns:
+          - 'io.quarkus*'
