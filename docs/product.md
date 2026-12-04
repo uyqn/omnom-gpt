@@ -41,7 +41,7 @@ MCP tools for AI assistants (journey A), starting with the feasibility spike in 
 |---|---|---|
 | First MVP | Cal AI replacement as a PWA; MCP after the switch | Decided 2026-12-02, replacing the earlier MCP-first plan |
 | Switch point | After all six slices | Decided |
-| Backend | Java + Quarkus, one deployable; REST now, MCP later as a second thin adapter over the same services | Decided |
+| Backend | Java 25 + Quarkus 4.0, built with Gradle, one deployable; REST now, MCP later as a second thin adapter over the same services | Decided |
 | Database | PostgreSQL | Decided |
 | Frontend | React + TypeScript PWA | Decided |
 | Who builds | The owner writes all code, tests and spikes | Decided |

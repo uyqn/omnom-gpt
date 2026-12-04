@@ -5,11 +5,11 @@ OmnomGPT is a hobby and learning project. The owner writes the application code;
 ## Setup
 
 1. Clone the repository: `git clone git@github.com:uyqn/omnom-gpt.git`
-2. There is nothing to install yet. The backend (`server/`) and the frontend (`client/`) arrive in later steps, and this section will list their tools then.
+2. Install the prerequisites listed under [Run locally](../README.md#run-locally) in the README: JDK 25 and a running Docker-compatible runtime. The frontend (`client/`) arrives in a later step.
 
 ## Running the checks locally
 
-There are no local checks yet. When the backend and frontend exist, the commands to build, test and lint each of them will be listed here. They are the same commands the pipeline runs.
+For the backend, run `./gradlew build` from the `server/` folder. It compiles, runs the tests and checks formatting, and it is the same command the pipeline runs. `./gradlew spotlessApply` fixes formatting violations.
 
 ## How work is organised
 
