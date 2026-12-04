@@ -13,7 +13,7 @@ class HealthApiTest {
     @Test
     @DisplayName("Readiness is up when the database is reachable")
     void databaseConnectionsHealthTest() {
-                                               given().when()
+        given().when()
                 .get("/q/health/ready")
                 .then()
                 .statusCode(200)
