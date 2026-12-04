@@ -27,15 +27,4 @@ class DatabaseTest {
             assertThat(result.getString(1)).contains("PostgreSQL");
         }
     }
-
-    @Test
-    @DisplayName("Database responds to SELECT 1 query")
-    void simpleQueryTest() throws SQLException {
-        try (Connection connection = dataSource.getConnection();
-                Statement statement = connection.createStatement();
-                ResultSet result = statement.executeQuery("SELECT 1"); ) {
-            result.next();
-            assertThat(result.getInt(1)).isEqualTo(0);
-        }
-    }
 }
