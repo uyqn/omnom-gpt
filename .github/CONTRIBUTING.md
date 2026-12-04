@@ -35,7 +35,7 @@ Commit messages follow [Conventional Commits](https://www.conventionalcommits.or
 - Fill in the pull request template: what changed, why, and how it was tested.
 - Link the issue with `Closes #<number>`.
 - A change that touches only Markdown files or `docs/` skips the code checks. That is expected.
-- Never commit secrets such as tokens, passwords or keys. GitHub's secret scanning and push protection are not available on this repository's plan, so nothing stops a secret from being pushed.
+- Never commit secrets such as tokens, passwords or keys. Push protection blocks known secret formats, but not every secret has one.
 
 ## Reviews
 
