@@ -24,6 +24,15 @@ dependencies {
     testImplementation("org.assertj:assertj-core:3.27.7")
 }
 
+configurations.all {
+    resolutionStrategy.eachDependency {
+        if (requested.group == "org.postgresql" && requested.name == "postgresql") {
+            useVersion("42.7.15")
+            because("42.7.14 has known vulnerabilities; remove when Quarkus ships 42.7.15 or newer")
+        }
+    }
+}
+
 group = "no.uyqn"
 version = "1.0-SNAPSHOT"
 
