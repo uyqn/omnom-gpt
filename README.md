@@ -88,6 +88,10 @@ There is no application code yet, so there is nothing to install or run. The set
 
 Contributions are welcome through pull requests. Read the [contributor guide](.github/CONTRIBUTING.md) for branch names, commit conventions and how reviews work.
 
+## Licence
+
+There is no licence for now, so all rights are reserved. You may read the code, but not copy, change or distribute it.
+
 ## Documentation
 
 - [Product overview](docs/product.md): journeys, the first MVP, decisions and scope.
