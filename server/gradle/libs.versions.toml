@@ -1,0 +1,9 @@
+[versions]
+quarkus = "4.0.1"
+
+[plugins]
+quarkus = { id = "io.quarkus", version.ref = "quarkus" }
+
+[libraries]
+quarkus-bom = { module = "io.quarkus.platform:quarkus-bom", version.ref = "quarkus" }
+postgresql = { module = "org.postgresql:postgresql", version = "42.7.15" }
