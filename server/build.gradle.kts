@@ -1,6 +1,6 @@
 plugins {
     java
-    id("io.quarkus")
+    alias(libs.plugins.quarkus)
     id("com.diffplug.spotless") version "8.12.0"
 }
 
@@ -8,12 +8,8 @@ repositories {
     mavenCentral()
 }
 
-val quarkusPlatformGroupId: String by project
-val quarkusPlatformArtifactId: String by project
-val quarkusPlatformVersion: String by project
-
 dependencies {
-    implementation(enforcedPlatform("$quarkusPlatformGroupId:$quarkusPlatformArtifactId:$quarkusPlatformVersion"))
+    implementation(enforcedPlatform(libs.quarkus.bom))
     implementation("io.quarkus:quarkus-rest-jackson")
     implementation("io.quarkus:quarkus-smallrye-health")
     implementation("io.quarkus:quarkus-jdbc-postgresql")
@@ -24,10 +20,11 @@ dependencies {
     testImplementation("org.assertj:assertj-core:3.27.7")
 }
 
+val postgresqlVersion = libs.postgresql.get().version as String
 configurations.all {
     resolutionStrategy.eachDependency {
         if (requested.group == "org.postgresql" && requested.name == "postgresql") {
-            useVersion("42.7.15")
+            useVersion(postgresqlVersion)
             because("42.7.14 has known vulnerabilities; remove when Quarkus ships 42.7.15 or newer")
         }
     }
