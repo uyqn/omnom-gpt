@@ -1,0 +1,17 @@
+package no.uyqn.today;
+
+import static io.restassured.RestAssured.given;
+import static org.hamcrest.Matchers.matchesPattern;
+
+import io.quarkus.test.junit.QuarkusTest;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+
+@QuarkusTest
+class TodayResourceTest {
+    @Test
+    @DisplayName("GET /today returns a date matching pattern YYYY-MM-DD")
+    void testTodayMatchesISOPattern() {
+        given().when().get("/today").then().statusCode(200).and().body("date", matchesPattern("\\d{4}-\\d{2}-\\d{2}"));
+    }
+}
