@@ -8,7 +8,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 @QuarkusTest
-class HealthApiTest {
+class HealthResourceTest {
 
     @Test
     @DisplayName("Readiness is up when the database is reachable")
