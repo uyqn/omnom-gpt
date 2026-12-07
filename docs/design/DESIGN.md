@@ -40,24 +40,38 @@ Palette: **Minimal & Premium**.
 | Off-white | `#FAFAFA` | Light-mode background |
 | Dark | `#121212` | Dark-mode background |
 
-Components never use hex values. They use the theme's semantic tokens (`bg-background`, `text-muted-foreground`, `bg-primary` …), which map to the palette like this:
+Components never use hex values. They use the theme's semantic tokens (`bg-background`, `text-muted-foreground`, `bg-primary` …). The tokens live in `client/src/index.css`: light values in `:root`, dark values in `.dark`, and every token is mapped to a Tailwind colour in `@theme inline` (`--color-<token>: var(--<token>)`). This is the full list; a token not listed keeps shadcn's default.
 
-| Token | Light | Dark |
-|---|---|---|
-| `background` | `#FAFAFA` | `#121212` |
-| `foreground` | `#18181B` | `#FAFAFA` |
-| `card` | `#FFFFFF` | `#1C1C1F` |
-| `primary` / `primary-foreground` | `#18181B` / `#FAFAFA` | `#A3E635` / `#18181B` |
-| `muted-foreground` | `#71717A` | `#A1A1AA` |
-| `border` | `#E4E4E7` | `rgb(255 255 255 / 10%)` |
-| `ring` (focus) | `#18181B` | `#A3E635` |
-| `brand` / `brand-foreground` | `#A3E635` / `#18181B` | `#A3E635` / `#18181B` |
-| `brand-strong` (lime as text or lines on light) | `#527C13` | `#A3E635` |
+| Token | Light | Dark | Used for |
+|---|---|---|---|
+| `background` / `foreground` | `#FAFAFA` / `#18181B` | `#121212` / `#FAFAFA` | The page and its text |
+| `card` / `card-foreground` | `#FFFFFF` / `#18181B` | `#1C1C1F` / `#FAFAFA` | Cards |
+| `popover` / `popover-foreground` | `#FFFFFF` / `#18181B` | `#1C1C1F` / `#FAFAFA` | Menus, dropdowns, tooltips |
+| `primary` / `primary-foreground` | `#18181B` / `#FAFAFA` | `#A3E635` / `#18181B` | The main action on a screen |
+| `secondary` / `secondary-foreground` | `#F4F4F5` / `#18181B` | `#27272A` / `#FAFAFA` | Secondary buttons |
+| `accent` / `accent-foreground` | `#F4F4F5` / `#18181B` | `#27272A` / `#FAFAFA` | Hover and selected states in lists and menus |
+| `muted` | `#F7F7F8` | `#27272A` | Quiet surfaces such as tab bars and skeletons |
+| `muted-foreground` | `#71717A` | `#A1A1AA` | Secondary text: hints, captions, timestamps |
+| `destructive` | `#DC2626` | `#F87171` | Errors and actions that delete |
+| `border` | `#E4E4E7` | `rgb(255 255 255 / 10%)` | Dividers and card edges |
+| `input` | `#71717A` | `#71717A` | The border of form fields |
+| `ring` | `#18181B` | `#A3E635` | Focus outline (shadcn draws it at 50 %) |
+| `brand` / `brand-foreground` | `#A3E635` / `#18181B` | `#A3E635` / `#18181B` | Lime fills: badges, highlights, progress |
+| `brand-strong` | `#527C13` | `#A3E635` | Lime as text or lines on light backgrounds |
+| `sidebar` / `sidebar-foreground` | `#FFFFFF` / `#18181B` | `#1C1C1F` / `#FAFAFA` | A sidebar, if one is added |
+| `sidebar-primary` / `sidebar-primary-foreground` | same as `primary` | same as `primary` | |
+| `sidebar-accent` / `sidebar-accent-foreground` | same as `accent` | same as `accent` | |
+| `sidebar-border` / `sidebar-ring` | same as `border` / `ring` | same as `border` / `ring` | |
+
+`chart-1` to `chart-5` keep shadcn's greys until the first chart is designed; charts get their own palette then, checked against the 3:1 rule below. `--radius` stays `0.625rem`.
 
 Contrast rules, measured against WCAG 2.2 AA:
 
 - Lime on off-white is 1.4:1. It fails for text **and** for meaningful graphics such as a progress bar (3:1). On light backgrounds use lime only as a fill under charcoal text (11.8:1), or use `brand-strong` (4.7:1, the chewing marks in the light symbol).
 - Zinc on the dark background is 3.9:1, too low for body text. Dark mode uses `#A1A1AA` (7.3:1) for muted text.
+- Muted text stays at 4.5:1 on every surface it appears on: `#71717A` is 4.6:1 on the page, 4.8:1 on cards and 4.5:1 on `muted`, which is why `muted` is `#F7F7F8` and not zinc-100 (`#F4F4F5`, 4.4:1). In dark mode `#A1A1AA` is at least 5.8:1 on every surface.
+- Form-field borders identify the field, so they need 3:1 (WCAG 1.4.11). The pale `border` colour (1.2:1) is for dividers only; `input` is zinc (4.6:1 on light, 3.9:1 on dark). The focus ring at 50 % is 3.4:1 on light and 3.9:1 on dark.
+- `destructive` passes 4.5:1 both as text and as a fill: on light 4.6:1 as text and 4.8:1 under white text; on dark 6.8:1 as text and 6.4:1 under charcoal text.
 - No orange, purple or other decorative colours. Semantic success, warning, error and info colours are allowed where they carry meaning, and never as the only signal.
 
 ## Logo
