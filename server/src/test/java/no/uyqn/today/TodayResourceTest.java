@@ -10,8 +10,13 @@ import org.junit.jupiter.api.Test;
 @QuarkusTest
 class TodayResourceTest {
     @Test
-    @DisplayName("GET /today returns a date matching pattern YYYY-MM-DD")
+    @DisplayName("GET /api/today returns a date matching pattern YYYY-MM-DD")
     void testTodayMatchesISOPattern() {
-        given().when().get("/today").then().statusCode(200).and().body("date", matchesPattern("\\d{4}-\\d{2}-\\d{2}"));
+        given().when()
+                .get("/api/today")
+                .then()
+                .statusCode(200)
+                .and()
+                .body("date", matchesPattern("\\d{4}-\\d{2}-\\d{2}"));
     }
 }
