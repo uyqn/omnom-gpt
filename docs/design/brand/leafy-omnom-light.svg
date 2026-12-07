@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-labelledby="title">
+  <title id="title">Omnom GPT - Leafy Omnom</title>
+  <!-- Manual vector reconstruction of concept 18. Transparent background. -->
+  <g fill="none" stroke="#18181B" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke-width="9" d="M80 46 C52 43 28 65 28 93 C28 120 49 140 77 140 C89 140 100 135 108 127"/>
+    <path stroke-width="9" d="M116 63 Q122 72 124 81"/>
+    <path stroke-width="7" d="M48 85 Q58 69 69 85 M84 85 Q94 69 104 85"/>
+    <path stroke-width="7" d="M97 98 C104 106 95 120 84 116 M101 105 Q107 107 111 102"/>
+  </g>
+  <g fill="#A3E635">
+    <path d="M99 48 C86 48 73 35 73 24 C73 15 82 16 89 20 C101 26 103 37 99 48 Z"/>
+    <path d="M102 56 C99 37 111 17 125 14 C136 11 139 18 137 28 C134 43 120 54 102 56 Z"/>
+  </g>
+  <g fill="none" stroke="#527C13" stroke-width="8" stroke-linecap="round">
+    <path d="M121 94 L134 92 M121 106 L134 110 M115 118 L125 127"/>
+  </g>
+</svg>
