@@ -23,6 +23,10 @@ This is a hobby and learning project. The owner builds it; agents plan, brief, m
 - No success response before the write has committed.
 - Until the owner has personal assistant accounts, MCP testing uses test data only.
 
+## Design
+
+Before designing, reviewing or changing any user-facing page, component, layout or interaction, read [docs/design/DESIGN.md](docs/design/DESIGN.md) and the existing tokens and components. It overrides generic frontend-design skills. Colours, fonts, icon sets or interaction patterns that conflict with it need the owner's approval. A design or UI review is not finished until it has been checked at phone and laptop width, in light and dark, and for accessibility.
+
 ## Guard
 
 `.claude/settings.json` denies Claude's file edits under `server/` and `client/`. It guards against accidents; it is not a security boundary and does not cover shell commands or other agents. Rule 1 does.
