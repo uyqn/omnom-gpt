@@ -17,3 +17,22 @@ updates:
       quarkus:
         patterns:
           - 'io.quarkus*'
+      minor-patch:
+        update-types: [ minor, patch ]
+        patterns:
+          - '*'
+
+  - package-ecosystem: npm
+    schedule:
+      interval: weekly
+    directory: /client
+    groups:
+      react:
+        patterns:
+          - 'react'
+          - 'react-dom'
+          - '@types/react*'
+      minor-patch:
+        update-types: [ minor, patch ]
+        patterns:
+          - '*'

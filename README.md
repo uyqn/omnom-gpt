@@ -75,7 +75,9 @@ These hold everywhere in the application:
 
 ## Run locally
 
-Only the backend exists so far. The frontend arrives in a later step.
+The backend lives in `server/` and the frontend in `client/`. Run each in its own terminal.
+
+### Backend
 
 **Prerequisites**
 
@@ -94,6 +96,24 @@ Run these from the `server/` folder.
 | `./gradlew spotlessApply` | Fixes formatting. |
 
 To check that the backend is up and can reach its database, open `http://localhost:8080/q/health/ready`. It answers `UP` with a database check, or `DOWN` with HTTP 503 when the database is unreachable.
+
+### Frontend
+
+**Prerequisites**
+
+- Node.js, a current release.
+- pnpm, any recent version. It switches itself to the version pinned in `packageManager` in `client/package.json`.
+
+**Commands**
+
+Run these from the `client/` folder. Run `pnpm install` once first, and again when dependencies change.
+
+| Command | What it does |
+|---|---|
+| `pnpm dev` | Starts the frontend on `http://localhost:5173`, with live reload. |
+| `pnpm build` | Type-checks and builds the production bundle into `dist/`. |
+| `pnpm lint` | Runs ESLint. |
+| `pnpm format` | Fixes formatting with Prettier. |
 
 ## Contributing
 
