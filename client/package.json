@@ -9,9 +9,11 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "format": "prettier --write \"**/*.{css,html,ts,tsx}\"",
+    "format:check": "prettier --check \"**/*.{css,html,ts,tsx}\"",
     "typecheck": "tsc -b",
     "preview": "vite preview",
-    "test": "vitest"
+    "test": "vitest",
+    "check": "pnpm lint && pnpm format:check && pnpm typecheck && vitest run --coverage"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
