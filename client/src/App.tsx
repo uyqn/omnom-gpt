@@ -1,8 +1,7 @@
 import { Button } from "@/components/ui/button"
 
 export function App() {
-  const test: number = "4"
-  console.log(test)
+  console.log("Hello, world!")
 
   return (
     <div className="flex min-h-svh p-6">
