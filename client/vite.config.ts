@@ -18,5 +18,17 @@ export default defineConfig(({ mode }) => {
         "/api": env.API_URL ?? "http://localhost:8080",
       },
     },
+    test: {
+      coverage: {
+        provider: "v8",
+        reporter: ["text", "lcov"],
+        include: ["src/**/*.{ts,tsx}"],
+        exclude: [
+          "src/main.tsx",
+          "src/components/ui/**",
+          "src/components/theme-provider.tsx",
+        ],
+      },
+    },
   }
 })
