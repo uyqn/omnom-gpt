@@ -7,7 +7,7 @@ import { defineConfig, globalIgnores } from "eslint/config"
 import vitest from "@vitest/eslint-plugin"
 
 export default defineConfig([
-  globalIgnores(["dist"]),
+  globalIgnores(["dist", "coverage"]),
   {
     files: ["**/*.{ts,tsx}"],
     extends: [
