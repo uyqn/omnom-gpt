@@ -29,6 +29,10 @@ export default defineConfig([
     rules: {
       ...vitest.configs.recommended.rules,
       "vitest/consistent-test-it": ["error", { fn: "test" }],
+      "vitest/expect-expect": [
+        "error",
+        { assertFunctionNames: ["expect", "screen.getBy*", "screen.findBy*"] },
+      ],
     },
   },
 ])
