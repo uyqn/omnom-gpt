@@ -7,7 +7,7 @@ import { defineConfig, globalIgnores } from "eslint/config"
 import vitest from "@vitest/eslint-plugin"
 
 export default defineConfig([
-  globalIgnores(["dist"]),
+  globalIgnores(["dist", "coverage"]),
   {
     files: ["**/*.{ts,tsx}"],
     extends: [
@@ -29,6 +29,10 @@ export default defineConfig([
     rules: {
       ...vitest.configs.recommended.rules,
       "vitest/consistent-test-it": ["error", { fn: "test" }],
+      "vitest/expect-expect": [
+        "error",
+        { assertFunctionNames: ["expect", "screen.getBy*", "screen.findBy*"] },
+      ],
     },
   },
 ])

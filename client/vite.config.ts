@@ -19,6 +19,10 @@ export default defineConfig(({ mode }) => {
       },
     },
     test: {
+      environment: "jsdom",
+      globals: true,
+      unstubEnvs: true,
+      unstubGlobals: true,
       coverage: {
         provider: "v8",
         reporter: ["text", "lcov"],
