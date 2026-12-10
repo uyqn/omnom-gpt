@@ -31,7 +31,7 @@ test("tells the user it can't reach the server when the network fails", async fu
   renderWithProvider(<TodayScreen />)
 
   await screen.findByRole("alert")
-  screen.getByRole("heading", { name: "Får ikke kontakt med serveren" })
+  screen.getByRole("heading", { name: "Kunne ikke hente dagens dato" })
   screen.getByRole("button", { name: "Prøv igjen" })
 })
 
@@ -43,7 +43,7 @@ test("shows the same error when the backend answers with an error status", async
   renderWithProvider(<TodayScreen />)
 
   await screen.findByRole("alert")
-  screen.getByRole("heading", { name: "Får ikke kontakt med serveren" })
+  screen.getByRole("heading", { name: "Kunne ikke hente dagens dato" })
   screen.getByRole("button", { name: "Prøv igjen" })
 })
 
