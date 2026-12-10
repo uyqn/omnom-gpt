@@ -1,4 +1,4 @@
-import { afterEach, expect, test, vi } from "vitest"
+import { expect, test, vi } from "vitest"
 import { getToday } from "@/features/today/api"
 
 function mockFetch(value: Response) {
@@ -28,8 +28,4 @@ test("a 500 rejects with message", async function () {
 test("network failure rejects", async function () {
   vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new TypeError()))
   await expect(getToday()).rejects.toThrow(TypeError)
-})
-
-afterEach(function () {
-  vi.unstubAllGlobals()
 })

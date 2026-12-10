@@ -50,10 +50,10 @@ Components never use hex values. They use the theme's semantic tokens (`bg-backg
 | `primary` / `primary-foreground` | `#18181B` / `#FAFAFA` | `#A3E635` / `#18181B` | The main action on a screen |
 | `secondary` / `secondary-foreground` | `#F4F4F5` / `#18181B` | `#27272A` / `#FAFAFA` | Secondary buttons |
 | `accent` / `accent-foreground` | `#F4F4F5` / `#18181B` | `#27272A` / `#FAFAFA` | Hover and selected states in lists and menus |
-| `muted` | `#F7F7F8` | `#27272A` | Quiet surfaces such as tab bars and skeletons |
+| `muted` | `#F7F7F8` | `#27272A` | Quiet surfaces such as tab bars |
 | `muted-foreground` | `#71717A` | `#A1A1AA` | Secondary text: hints, captions, timestamps |
 | `destructive` | `#DC2626` | `#F87171` | Errors and actions that delete |
-| `border` | `#E4E4E7` | `rgb(255 255 255 / 10%)` | Dividers and card edges |
+| `border` | `#E4E4E7` | `rgb(255 255 255 / 10%)` | Dividers, card edges and skeletons (`muted` is too close to the page to see) |
 | `input` | `#71717A` | `#71717A` | The border of form fields |
 | `ring` | `#18181B` | `#A3E635` | Focus outline (shadcn draws it at 50 %) |
 | `brand` / `brand-foreground` | `#A3E635` / `#18181B` | `#A3E635` / `#18181B` | Lime fills: badges, highlights, progress |
@@ -90,6 +90,7 @@ The horizontal logo follows `docs/design/references/approved-wordmark.png`. The 
 
 - Font: Geist (Inter as the fallback).
 - Tabular numerals (`tabular-nums`) wherever nutrition values line up or change.
+- Sizes come from Tailwind's type scale (`text-xs` … `text-6xl`), never arbitrary values. Where a mockup uses an off-scale size, round it to the nearest step.
 - Few weights: regular, medium, semibold.
 - Headings stay modest on phones; screen space belongs to the content.
 - Icons: Lucide, 16 px inline and 18–20 px in buttons, stroke 2.
