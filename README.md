@@ -152,7 +152,7 @@ The expected cost is 0 kr a month. A budget alert at 100 kr emails the owner, an
 | Service | Free allowance | What uses it |
 |---|---|---|
 | Cloud Run | 2 million requests, 180,000 vCPU-seconds and 360,000 GiB-seconds a month | The app. It scales to zero when idle, so the first request after a pause waits a few seconds. |
-| Artifact Registry | 0.5 GB of storage | The images. Each one is about 125 MB, and storage above the allowance costs about 1 kr per GB a month. |
+| Artifact Registry | 0.5 GB of storage | The images. Images share their unchanged layers, so a deploy adds far less than the full 125 MB. A cleanup policy keeps the newest 15 versions, which is 5 deploys since each push stores three, and deletes the rest. |
 | Secret Manager | 6 secret versions and 10,000 reads a month | The database password |
 | Neon Free | 100 compute hours a month, 1 GB of storage | The database. It sleeps when idle and wakes on the first query. |
 
