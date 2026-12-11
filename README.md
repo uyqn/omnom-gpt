@@ -6,7 +6,9 @@
 A mobile web app first, with tools for AI assistants to follow.
 
 [![Build](https://github.com/uyqn/omnom-gpt/actions/workflows/build.yml/badge.svg)](https://github.com/uyqn/omnom-gpt/actions/workflows/build.yml)
-![Status](https://img.shields.io/badge/status-pre--implementation-orange)
+[![Deploy](https://github.com/uyqn/omnom-gpt/actions/workflows/deploy.yml/badge.svg)](https://github.com/uyqn/omnom-gpt/actions/workflows/deploy.yml)
+[![Coverage](https://codecov.io/gh/uyqn/omnom-gpt/graph/badge.svg)](https://codecov.io/gh/uyqn/omnom-gpt)
+![Status](https://img.shields.io/badge/status-in%20development-blue)
 ![Commits](https://img.shields.io/badge/commits-conventional-fe5196?logo=conventionalcommits&logoColor=white)
 
 ![Java](https://img.shields.io/badge/Java-ED8B00?logo=openjdk&logoColor=white)
@@ -114,6 +116,69 @@ Run these from the `client/` folder. Run `pnpm install` once first, and again wh
 | `pnpm build` | Type-checks and builds the production bundle into `dist/`. |
 | `pnpm lint` | Runs ESLint. |
 | `pnpm format` | Fixes formatting with Prettier. |
+
+## Deployment
+
+The app runs at <https://omnom-14581334682.europe-west1.run.app>. One container serves both the API and the frontend. It runs on [Cloud Run](https://cloud.google.com/run) in `europe-west1` (Belgium), and its database is a [Neon](https://neon.com) PostgreSQL in Frankfurt. [ADR-0001](docs/adr/0001-hosting.md) explains the choice.
+
+### How a change goes live
+
+1. A pull request is merged into `main`.
+2. The **Build** workflow runs the tests.
+3. If Build passes, the **Deploy** workflow (`.github/workflows/deploy.yml`) does the rest:
+   1. It builds the `Dockerfile` at the commit Build tested.
+   2. It pushes the image to Artifact Registry, tagged with that commit.
+   3. It deploys the image as a new revision of the Cloud Run service `omnom`.
+4. Cloud Run checks `/q/health/ready` on the new revision and moves traffic to it only when the check reports `UP`. A broken revision, for example one with a wrong database password, never goes live. The previous revision keeps serving.
+
+GitHub Actions signs in to Google Cloud through Workload Identity Federation, so no Google Cloud key is stored in GitHub. Only workflow runs from `uyqn/omnom-gpt` on `main` are trusted. They act as the `github-deployer` service account, which can deploy revisions but cannot change who may open the app.
+
+### Configuration
+
+| Setting | Where it lives |
+|---|---|
+| `QUARKUS_DATASOURCE_JDBC_URL`, `QUARKUS_DATASOURCE_USERNAME` | Plain environment variables, set by the deploy command |
+| `QUARKUS_DATASOURCE_PASSWORD` | Secret Manager secret `omnom-db-password`, read when an instance starts |
+
+To change the database password:
+
+1. Add the new value as a new version of the secret: `gcloud secrets versions add omnom-db-password --data-file=-`.
+2. Deploy again, so every instance starts with it.
+
+### What it costs
+
+The expected cost is 0 kr a month. A budget alert at 100 kr emails the owner, and `--max-instances=1` caps how much Cloud Run can run. Google Cloud has no hard spending stop, so the cap is the real limit.
+
+| Service | Free allowance | What uses it |
+|---|---|---|
+| Cloud Run | 2 million requests, 180,000 vCPU-seconds and 360,000 GiB-seconds a month | The app. It scales to zero when idle, so the first request after a pause waits a few seconds. |
+| Artifact Registry | 0.5 GB of storage | The images. Each one is about 125 MB, and storage above the allowance costs about 1 kr per GB a month. |
+| Secret Manager | 6 secret versions and 10,000 reads a month | The database password |
+| Neon Free | 100 compute hours a month, 1 GB of storage | The database. It sleeps when idle and wakes on the first query. |
+
+### Backups
+
+Neon Free can restore the database to any moment in the last **6 hours**, with a limit of 1 GB of changes. Anything older is gone. The plan also includes one manual snapshot. Take one before a risky migration.
+
+### Deploy by hand
+
+Use this when the Deploy workflow is down. Run it from the repository root, signed in with `gcloud auth login` as the project owner:
+
+```sh
+gcloud config set project omnom-gpt
+gcloud auth configure-docker europe-west1-docker.pkg.dev
+IMAGE=europe-west1-docker.pkg.dev/omnom-gpt/omnom/omnom:$(git rev-parse --short HEAD)
+docker buildx build --platform linux/amd64 -t "$IMAGE" --push .
+gcloud run deploy omnom \
+  --image="$IMAGE" \
+  --region=europe-west1 \
+  --max-instances=1 \
+  --set-env-vars='QUARKUS_DATASOURCE_JDBC_URL=jdbc:postgresql://ep-broad-field-bh84xanr.c-10.eu-central-1.aws.neon.tech/neondb?sslmode=require&channelBinding=require,QUARKUS_DATASOURCE_USERNAME=neondb_owner' \
+  --set-secrets=QUARKUS_DATASOURCE_PASSWORD=omnom-db-password:latest \
+  --startup-probe=httpGet.path=/q/health/ready,timeoutSeconds=3,periodSeconds=5,failureThreshold=12
+```
+
+`--platform linux/amd64` is needed on an Apple Silicon Mac, because Cloud Run runs on `amd64`. Check the result with `/q/health/ready` on the app's address.
 
 ## Contributing
 

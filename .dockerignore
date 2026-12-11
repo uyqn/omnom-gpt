@@ -1,0 +1,17 @@
+.claude
+.github
+.idea
+**/node_modules
+client/dist
+client/coverage
+docs
+server/build
+server/.gradle
+**/.env*
+.editorconfig
+.git
+.gitignore
+AGENTS.md
+CLAUDE.md
+README.md
+gha-creds-*.json

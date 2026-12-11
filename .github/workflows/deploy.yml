@@ -1,0 +1,52 @@
+name: Deploy
+on:
+  workflow_run:
+    workflows:
+      - Build
+    types:
+      - completed
+    branches:
+      - main
+
+permissions:
+  contents: read
+  id-token: write
+
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
+    concurrency:
+      group: ${{ github.workflow }}-${{ github.ref }}
+      cancel-in-progress: true
+    env:
+      IMAGE: europe-west1-docker.pkg.dev/omnom-gpt/omnom/omnom:${{ github.event.workflow_run.head_sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          persist-credentials: false
+      - uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3
+        with:
+          workload_identity_provider: projects/14581334682/locations/global/workloadIdentityPools/github/providers/github
+          service_account: github-deployer@omnom-gpt.iam.gserviceaccount.com
+          project_id: omnom-gpt
+      - uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db # v3.0.1
+      - run: gcloud auth configure-docker europe-west1-docker.pkg.dev --quiet
+
+      - name: Build and push the image
+        run: |
+          docker build -t "$IMAGE" .
+          docker push "$IMAGE"
+
+      - name: Deploy to Cloud Run
+        run: |
+          gcloud run deploy omnom \
+          --image="$IMAGE" \
+          --region=europe-west1 \
+          --max-instances=1 \
+          --set-env-vars='QUARKUS_DATASOURCE_JDBC_URL=jdbc:postgresql://ep-broad-field-bh84xanr.c-10.eu-central-1.aws.neon.tech/neondb?sslmode=require&channelBinding=require,QUARKUS_DATASOURCE_USERNAME=neondb_owner' \
+          --set-secrets=QUARKUS_DATASOURCE_PASSWORD=omnom-db-password:latest \
+          --startup-probe=httpGet.path=/q/health/ready,timeoutSeconds=3,periodSeconds=5,failureThreshold=12
