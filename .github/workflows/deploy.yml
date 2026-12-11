@@ -47,6 +47,6 @@ jobs:
           --image="$IMAGE" \
           --region=europe-west1 \
           --max-instances=1 \
-          --set-env-vars='QUARKUS_DATASOURCE_JDBC_URL=jdbc:postgresql://ep-noisy-snow-bg7xrdvf.c-9.eu-central-1.aws.neon.tech/neondb?sslmode=require&channelBinding=require,QUARKUS_DATASOURCE_USERNAME=neondb_owner' \
+          --set-env-vars='QUARKUS_DATASOURCE_JDBC_URL=jdbc:postgresql://ep-broad-field-bh84xanr.c-10.eu-central-1.aws.neon.tech/neondb?sslmode=require&channelBinding=require,QUARKUS_DATASOURCE_USERNAME=neondb_owner' \
           --set-secrets=QUARKUS_DATASOURCE_PASSWORD=omnom-db-password:latest \
           --startup-probe=httpGet.path=/q/health/ready,timeoutSeconds=3,periodSeconds=5,failureThreshold=12
