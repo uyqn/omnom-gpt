@@ -6,7 +6,9 @@
 A mobile web app first, with tools for AI assistants to follow.
 
 [![Build](https://github.com/uyqn/omnom-gpt/actions/workflows/build.yml/badge.svg)](https://github.com/uyqn/omnom-gpt/actions/workflows/build.yml)
-![Status](https://img.shields.io/badge/status-pre--implementation-orange)
+[![Deploy](https://github.com/uyqn/omnom-gpt/actions/workflows/deploy.yml/badge.svg)](https://github.com/uyqn/omnom-gpt/actions/workflows/deploy.yml)
+[![Coverage](https://codecov.io/gh/uyqn/omnom-gpt/graph/badge.svg)](https://codecov.io/gh/uyqn/omnom-gpt)
+![Status](https://img.shields.io/badge/status-in%20development-blue)
 ![Commits](https://img.shields.io/badge/commits-conventional-fe5196?logo=conventionalcommits&logoColor=white)
 
 ![Java](https://img.shields.io/badge/Java-ED8B00?logo=openjdk&logoColor=white)
