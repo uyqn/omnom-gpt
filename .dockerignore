@@ -14,3 +14,4 @@ server/.gradle
 AGENTS.md
 CLAUDE.md
 README.md
+gha-creds-*.json
