@@ -1,0 +1,90 @@
+{
+  "realm": "omnom",
+  "enabled": true,
+  "clients": [
+    {
+      "clientId": "omnom-web",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "redirectUris": [
+        "http://localhost:5173/*"
+      ],
+      "webOrigins": [
+        "http://localhost:5173"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      },
+      "protocolMappers": [
+        {
+          "name": "omnom-api audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.custom.audience": "https://omnom-api",
+            "access.token.claim": "true"
+          }
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "id": "162a64c5-e693-448a-8d38-92ce3864202b",
+      "username": "alice",
+      "enabled": true,
+      "firstName": "Alice",
+      "lastName": "Test",
+      "email": "alice@example.com",
+      "emailVerified": true,
+      "realmRoles": [
+        "default-roles-omnom"
+      ],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "test",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "id": "9d0bb339-695f-4eef-9f80-d455cfb7263e",
+      "username": "bob",
+      "enabled": true,
+      "firstName": "Bob",
+      "lastName": "Test",
+      "email": "bob@example.com",
+      "emailVerified": true,
+      "realmRoles": [
+        "default-roles-omnom"
+      ],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "test",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "id": "ccdc0ee2-7095-471c-a106-616c5f461bb3",
+      "username": "eve",
+      "enabled": true,
+      "firstName": "Eve",
+      "lastName": "Test",
+      "email": "eve@example.com",
+      "emailVerified": true,
+      "realmRoles": [
+        "default-roles-omnom"
+      ],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "test",
+          "temporary": false
+        }
+      ]
+    }
+  ]
+}
