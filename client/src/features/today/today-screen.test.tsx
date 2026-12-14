@@ -1,18 +1,8 @@
 import { expect, test, vi } from "vitest"
 import { TodayScreen } from "@/features/today/today-screen"
-import { render, screen } from "@testing-library/react"
-import type { ReactNode } from "react"
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
+import { screen } from "@testing-library/react"
 import { userEvent } from "@testing-library/user-event"
-
-function renderWithProvider(ui: ReactNode) {
-  const queryClient = new QueryClient({
-    defaultOptions: { queries: { retry: false } },
-  })
-  return render(
-    <QueryClientProvider client={queryClient}>{ui}</QueryClientProvider>
-  )
-}
+import { renderWithProvider } from "@/test/render"
 
 test("shows today's weekday and date from the backend", async function () {
   const mockedFetch = vi
