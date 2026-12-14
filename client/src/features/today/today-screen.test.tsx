@@ -1,14 +1,13 @@
-import { expect, test, vi } from "vitest"
+import { test } from "vitest"
 import { TodayScreen } from "@/features/today/today-screen"
 import { screen } from "@testing-library/react"
 import { userEvent } from "@testing-library/user-event"
 import { renderWithProvider } from "@/test/render"
+import { server } from "@/mocks/node"
+import { http, HttpResponse } from "msw/http"
+import { apiPath } from "@/lib/api"
 
 test("shows today's weekday and date from the backend", async function () {
-  const mockedFetch = vi
-    .fn()
-    .mockResolvedValue(Response.json({ date: "2026-12-06" }))
-  vi.stubGlobal("fetch", mockedFetch)
   renderWithProvider(<TodayScreen />)
 
   await screen.findByText("Søndag")
@@ -16,8 +15,11 @@ test("shows today's weekday and date from the backend", async function () {
 })
 
 test("tells the user it can't reach the server when the network fails", async function () {
-  const mockedFetch = vi.fn().mockRejectedValue(new TypeError())
-  vi.stubGlobal("fetch", mockedFetch)
+  server.use(
+    http.get(apiPath("/today"), function () {
+      return HttpResponse.error()
+    })
+  )
   renderWithProvider(<TodayScreen />)
 
   await screen.findByRole("alert")
@@ -26,10 +28,11 @@ test("tells the user it can't reach the server when the network fails", async fu
 })
 
 test("shows the same error when the backend answers with an error status", async function () {
-  const mockedFetch = vi
-    .fn()
-    .mockResolvedValue(new Response(null, { status: 500 }))
-  vi.stubGlobal("fetch", mockedFetch)
+  server.use(
+    http.get(apiPath("/today"), function () {
+      return new HttpResponse(null, { status: 500 })
+    })
+  )
   renderWithProvider(<TodayScreen />)
 
   await screen.findByRole("alert")
@@ -38,11 +41,15 @@ test("shows the same error when the backend answers with an error status", async
 })
 
 test("shows the date after a successful retry", async function () {
-  const mockedFetch = vi
-    .fn()
-    .mockRejectedValueOnce(new TypeError())
-    .mockResolvedValue(Response.json({ date: "2026-12-06" }))
-  vi.stubGlobal("fetch", mockedFetch)
+  server.use(
+    http.get(
+      apiPath("/today"),
+      function () {
+        return HttpResponse.error()
+      },
+      { once: true }
+    )
+  )
   renderWithProvider(<TodayScreen />)
 
   await screen.findByRole("alert")
@@ -52,6 +59,4 @@ test("shows the date after a successful retry", async function () {
 
   await screen.findByText("Søndag")
   await screen.findByText("6. desember 2026")
-
-  expect(mockedFetch).toHaveBeenCalledTimes(2)
 })

@@ -23,8 +23,8 @@ export default defineConfig(({ mode }) => {
     test: {
       environment: "jsdom",
       globals: true,
+      setupFiles: ["./src/test/setup.ts"],
       unstubEnvs: true,
-      unstubGlobals: true,
       coverage: {
         provider: "v8",
         reporter: ["text", "lcov"],

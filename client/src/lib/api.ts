@@ -1,7 +1,7 @@
 const API_BASE = "/api"
 
-type ApiPath = `/${string}`
-function apiPath(path: ApiPath) {
+export type ApiPath = `/${string}`
+export function apiPath(path: ApiPath) {
   return `${API_BASE}${path}`
 }
 
