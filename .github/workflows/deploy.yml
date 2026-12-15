@@ -23,6 +23,7 @@ jobs:
       cancel-in-progress: true
     env:
       IMAGE: europe-west1-docker.pkg.dev/omnom-gpt/omnom/omnom:${{ github.event.workflow_run.head_sha }}
+      INVITED_USERS: ${{ vars.INVITED_USERS }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -47,6 +48,6 @@ jobs:
           --image="$IMAGE" \
           --region=europe-west1 \
           --max-instances=1 \
-          --set-env-vars='QUARKUS_DATASOURCE_JDBC_URL=jdbc:postgresql://ep-broad-field-bh84xanr.c-10.eu-central-1.aws.neon.tech/neondb?sslmode=require&channelBinding=require,QUARKUS_DATASOURCE_USERNAME=neondb_owner' \
+          --set-env-vars="^@^QUARKUS_DATASOURCE_JDBC_URL=jdbc:postgresql://ep-broad-field-bh84xanr.c-10.eu-central-1.aws.neon.tech/neondb?sslmode=require&channelBinding=require@QUARKUS_DATASOURCE_USERNAME=neondb_owner@QUARKUS_OIDC_AUTH_SERVER_URL=https://omnom-gpt.eu.auth0.com/@INVITED_USERS=${INVITED_USERS}" \
           --set-secrets=QUARKUS_DATASOURCE_PASSWORD=omnom-db-password:latest \
           --startup-probe=httpGet.path=/q/health/ready,timeoutSeconds=3,periodSeconds=5,failureThreshold=12
