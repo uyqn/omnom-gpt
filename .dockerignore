@@ -8,6 +8,7 @@ docs
 server/build
 server/.gradle
 **/.env*
+!client/.env.production
 .editorconfig
 .git
 .gitignore
