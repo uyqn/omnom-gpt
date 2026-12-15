@@ -3,10 +3,10 @@ package no.uyqn;
 import static io.restassured.RestAssured.given;
 
 import io.quarkus.test.junit.QuarkusTest;
+import io.quarkus.test.keycloak.client.KeycloakTestClient;
 import io.quarkus.test.security.TestSecurity;
 import io.quarkus.test.security.oidc.Claim;
 import io.quarkus.test.security.oidc.OidcSecurity;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -19,7 +19,6 @@ class ApiAccessTest {
     }
 
     @Test
-    @Disabled("checkpoint 3")
     @TestSecurity(user = "eve")
     @OidcSecurity(claims = {@Claim(key = "sub", value = "not-invited")})
     @DisplayName("A valid token but not invited gets 403")
@@ -28,7 +27,10 @@ class ApiAccessTest {
     }
 
     @Test
-    @Disabled("checkpoint 3")
     @DisplayName("Wrong audience gets 401")
-    void wrongAudienceGets401() {}
+    void wrongAudienceGets401() {
+        var keycloakClient = new KeycloakTestClient();
+        var alice = keycloakClient.getAccessToken("alice", "test", "namnam-web");
+        given().auth().oauth2(alice).when().get("/api/today").then().statusCode(401);
+    }
 }
