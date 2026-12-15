@@ -26,6 +26,22 @@
           }
         }
       ]
+    },
+    {
+      "clientId": "namnam-web",
+      "publicClient": true,
+      "directAccessGrantsEnabled": true,
+      "protocolMappers": [
+        {
+          "name": "namnam-api audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.custom.audience": "https://namnam-api",
+            "access.token.claim": "true"
+          }
+        }
+      ]
     }
   ],
   "users": [

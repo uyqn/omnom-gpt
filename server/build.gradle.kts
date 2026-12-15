@@ -17,6 +17,7 @@ dependencies {
     implementation("io.quarkus:quarkus-oidc")
     testImplementation("io.quarkus:quarkus-junit")
     testImplementation("io.quarkus:quarkus-test-security-oidc")
+    testImplementation("io.quarkus:quarkus-test-keycloak-server")
     testImplementation("io.quarkus:quarkus-jacoco")
     testImplementation("io.rest-assured:rest-assured")
     testImplementation("org.assertj:assertj-core:3.27.7")
