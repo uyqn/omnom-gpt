@@ -18,6 +18,6 @@ import java.lang.annotation.Target;
         })
 public @interface AsInvitedTestUser {
     String USER = "alice";
-    String SUB = "invited-test-user";
+    String SUB = "162a64c5-e693-448a-8d38-92ce3864202b";
     String NAME = "Alice";
 }
