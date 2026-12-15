@@ -5,4 +5,5 @@ export const userManager = new UserManager({
   client_id: import.meta.env.VITE_OIDC_CLIENT_ID,
   redirect_uri: window.location.origin,
   post_logout_redirect_uri: window.location.origin,
+  extraQueryParams: { audience: import.meta.env.VITE_OIDC_AUDIENCE },
 })
