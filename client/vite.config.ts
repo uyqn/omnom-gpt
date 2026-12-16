@@ -14,6 +14,8 @@ export default defineConfig(({ mode }) => {
       },
     },
     server: {
+      port: 5173,
+      strictPort: true,
       proxy: {
         "/api": env.API_URL ?? "http://localhost:8080",
       },
@@ -21,8 +23,8 @@ export default defineConfig(({ mode }) => {
     test: {
       environment: "jsdom",
       globals: true,
+      setupFiles: ["./src/test/setup.ts"],
       unstubEnvs: true,
-      unstubGlobals: true,
       coverage: {
         provider: "v8",
         reporter: ["text", "lcov"],

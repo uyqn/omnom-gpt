@@ -139,11 +139,30 @@ GitHub Actions signs in to Google Cloud through Workload Identity Federation, so
 |---|---|
 | `QUARKUS_DATASOURCE_JDBC_URL`, `QUARKUS_DATASOURCE_USERNAME` | Plain environment variables, set by the deploy command |
 | `QUARKUS_DATASOURCE_PASSWORD` | Secret Manager secret `omnom-db-password`, read when an instance starts |
+| `QUARKUS_OIDC_AUTH_SERVER_URL` | Plain environment variable, set by the deploy command: the Auth0 issuer `https://omnom-gpt.eu.auth0.com/` |
+| `INVITED_USERS` | GitHub Actions repository variable, passed on by the deploy command: a comma-separated list of the Auth0 user ids (`auth0\|…`) that may use the app |
+| `VITE_OIDC_AUTHORITY`, `VITE_OIDC_CLIENT_ID`, `VITE_OIDC_AUDIENCE` | `client/.env.production`, built into the frontend bundle. None of them are secret. |
 
 To change the database password:
 
 1. Add the new value as a new version of the secret: `gcloud secrets versions add omnom-db-password --data-file=-`.
 2. Deploy again, so every instance starts with it.
+
+To let someone in:
+
+1. Create the user in Auth0 under **User Management → Users** and copy their `user_id`.
+2. Add it to the `INVITED_USERS` repository variable: `gh variable set INVITED_USERS --repo uyqn/omnom-gpt --body 'auth0|a,auth0|b'`.
+3. Deploy again. If the variable is empty, the app does not start, so nobody gets in by mistake.
+
+### Login
+
+People sign in through Auth0 (EU tenant `omnom-gpt`, see [ADR-0002](docs/adr/0002-login-provider.md)). Sign-up and Google sign-in are off; accounts are created by hand. Locally, Keycloak from Quarkus Dev Services stands in for Auth0.
+
+The backend checks every `/api` request itself: the token must be signed by the issuer and meant for the audience `https://omnom-api`, or the answer is 401. A valid token for someone who is not in `INVITED_USERS` gets 403. Who is calling comes only from the token's `sub`, never from the request.
+
+**Where tokens are kept, and why.** The frontend keeps its tokens in the browser's `localStorage`, so closing and reopening the installed app on the iPhone keeps you signed in. When the app starts with an expired access token, it uses the refresh token to get a new one, without a redirect or a password. Auth0 rotates refresh tokens: each one works once, and reusing an old one revokes them all. A refresh token stops working after 15 days without use and 30 days at most; then you sign in again. Logging out revokes the refresh token at Auth0, so a copied one stops working.
+
+The trade-off is that a script running on the page could read `localStorage`. Rotation and the short-lived access token limit what a stolen token is worth. Keeping tokens out of the browser altogether would need a backend session with cookies, which is more than a two-person app needs for now. The token is never sent as a cookie, so another site cannot call the API on the user's behalf.
 
 ### What it costs
 

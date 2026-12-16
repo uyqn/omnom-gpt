@@ -1,31 +1,28 @@
-import { expect, test, vi } from "vitest"
+import { expect, test } from "vitest"
 import { getToday } from "@/features/today/api"
+import { TEST_TODAY } from "@/mocks/handlers"
+import { server } from "@/mocks/node"
+import { http, HttpResponse } from "msw/http"
+import { apiPath } from "@/lib/api"
 
-function mockFetch(value: Response) {
-  const mockedFetch = vi.fn().mockResolvedValue(value)
-  vi.stubGlobal("fetch", mockedFetch)
-  return mockedFetch
-}
-
-test("requests /api/today with GET", async function () {
-  const mockedFetch = mockFetch(Response.json({ date: "2026-12-08" }))
-  await getToday()
-  expect(mockedFetch).toHaveBeenCalledExactlyOnceWith("/api/today", {
-    method: "GET",
-  })
-})
-
-test("returns the parsed body", async function () {
-  mockFetch(Response.json({ date: "2026-12-08" }))
-  await expect(getToday()).resolves.toEqual({ date: "2026-12-08" })
+test("requests today's date and returns the parsed body", async function () {
+  await expect(getToday()).resolves.toEqual(TEST_TODAY)
 })
 
 test("a 500 rejects with message", async function () {
-  mockFetch(new Response(null, { status: 500 }))
+  server.use(
+    http.get(apiPath("/today"), function () {
+      return new HttpResponse(null, { status: 500 })
+    })
+  )
   await expect(getToday()).rejects.toThrow("500")
 })
 
 test("network failure rejects", async function () {
-  vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new TypeError()))
+  server.use(
+    http.get(apiPath("/today"), function () {
+      return HttpResponse.error()
+    })
+  )
   await expect(getToday()).rejects.toThrow(TypeError)
 })

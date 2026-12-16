@@ -1,7 +1,9 @@
+import { userManager } from "@/features/auth/user-manager"
+
 const API_BASE = "/api"
 
-type ApiPath = `/${string}`
-function apiPath(path: ApiPath) {
+export type ApiPath = `/${string}`
+export function apiPath(path: ApiPath) {
   return `${API_BASE}${path}`
 }
 
@@ -11,11 +13,17 @@ async function request(
   path: ApiPath,
   body?: unknown
 ): Promise<Response> {
+  const user = await userManager.getUser()
+  const authorization: Record<string, string> =
+    user === null ? {} : { Authorization: `Bearer ${user.access_token}` }
   const data: RequestInit =
     body === null || body === undefined
-      ? {}
+      ? { headers: authorization }
       : {
-          headers: { "Content-Type": "application/json" },
+          headers: {
+            ...authorization,
+            "Content-Type": "application/json",
+          },
           body: JSON.stringify(body),
         }
 
