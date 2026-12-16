@@ -8,6 +8,7 @@ export const userManager = new UserManager({
   extraQueryParams: { audience: import.meta.env.VITE_OIDC_AUDIENCE },
   scope: "openid profile offline_access",
   userStore: new WebStorageStateStore({ store: window.localStorage }),
+  revokeTokensOnSignout: true,
 })
 
 export async function renewExpiredSession(manager: UserManager) {
