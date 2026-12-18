@@ -129,7 +129,7 @@ The app runs at <https://omnom-14581334682.europe-west1.run.app>. One container 
    1. It builds the `Dockerfile` at the commit Build tested.
    2. It pushes the image to Artifact Registry, tagged with that commit.
    3. It deploys the image as a new revision of the Cloud Run service `omnom`.
-4. Cloud Run checks `/q/health/ready` on the new revision and moves traffic to it only when the check reports `UP`. A broken revision, for example one with a wrong database password, never goes live. The previous revision keeps serving.
+4. Cloud Run checks `/q/health/ready` on the new revision and moves traffic to it only when the check reports `UP`. A broken revision, for example one with a wrong database password, never goes live. The previous revision keeps serving. Database migrations run when the app starts, before that check, so a failed migration also stops the new revision from going live; PostgreSQL rolls the failed migration back, and the old revision keeps serving on the unchanged database.
 
 GitHub Actions signs in to Google Cloud through Workload Identity Federation, so no Google Cloud key is stored in GitHub. Only workflow runs from `uyqn/omnom-gpt` on `main` are trusted. They act as the `github-deployer` service account, which can deploy revisions but cannot change who may open the app.
 

@@ -4,9 +4,6 @@ import static io.restassured.RestAssured.given;
 
 import io.quarkus.test.junit.QuarkusTest;
 import io.quarkus.test.keycloak.client.KeycloakTestClient;
-import io.quarkus.test.security.TestSecurity;
-import io.quarkus.test.security.oidc.Claim;
-import io.quarkus.test.security.oidc.OidcSecurity;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -19,8 +16,7 @@ class ApiAccessTest {
     }
 
     @Test
-    @TestSecurity(user = "eve")
-    @OidcSecurity(claims = {@Claim(key = "sub", value = "not-invited")})
+    @TestAsEve
     @DisplayName("A valid token but not invited gets 403")
     void notInvitedGets403() {
         given().when().get("/api/today").then().statusCode(403);

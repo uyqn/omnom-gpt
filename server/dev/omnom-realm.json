@@ -28,6 +28,22 @@
       ]
     },
     {
+      "clientId": "omnom-test",
+      "publicClient": true,
+      "directAccessGrantsEnabled": true,
+      "protocolMappers": [
+        {
+          "name": "omnom-api audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.custom.audience": "https://omnom-api",
+            "access.token.claim": "true"
+          }
+        }
+      ]
+    },
+    {
       "clientId": "namnam-web",
       "publicClient": true,
       "directAccessGrantsEnabled": true,
