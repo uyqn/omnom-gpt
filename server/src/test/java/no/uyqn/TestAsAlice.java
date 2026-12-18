@@ -10,14 +10,10 @@ import java.lang.annotation.Target;
 
 @Retention(RetentionPolicy.RUNTIME)
 @Target({ElementType.METHOD, ElementType.TYPE})
-@TestSecurity(user = AsInvitedTestUser.USER)
-@OidcSecurity(
-        claims = {
-            @Claim(key = "sub", value = AsInvitedTestUser.SUB),
-            @Claim(key = "name", value = AsInvitedTestUser.NAME)
-        })
-public @interface AsInvitedTestUser {
+@TestSecurity(user = TestAsAlice.USER)
+@OidcSecurity(claims = {@Claim(key = "sub", value = TestAsAlice.SUB), @Claim(key = "name", value = TestAsAlice.NAME)})
+public @interface TestAsAlice {
     String USER = "alice";
     String SUB = "162a64c5-e693-448a-8d38-92ce3864202b";
-    String NAME = "Alice";
+    String NAME = "Alice Test";
 }
