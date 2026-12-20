@@ -2,7 +2,7 @@
 
 ## Principle
 
-Make everyday food logging effortless without giving up transparency, user control or nutritional accuracy. A meal discussed with an AI assistant should not have to be entered again in a calorie tracker.
+Make everyday food logging effortless without giving up transparency, user control or nutritional accuracy. A dish discussed with an AI assistant should not have to be entered again in a calorie tracker.
 
 First users: the owner and his partner. It is a hobby and learning project; commercial use is a later option, not a goal of the first MVP.
 
@@ -21,7 +21,7 @@ First users: the owner and his partner. It is a hobby and learning project; comm
 A mobile-first PWA the owner and his partner can use instead of Cal AI. It is built as six slices, each deployed and usable on a phone:
 
 1. **Walking skeleton** — deployed backend, database, login for two invited adults, empty day page.
-2. **Manual diary** — add, edit and delete meals with explicit values; day totals against typed-in targets.
+2. **Manual diary** — add, edit and delete diary entries with explicit values; day totals against typed-in targets.
 3. **Photo and text estimate** — an AI draft the user corrects and saves.
 4. **Barcode** — scan, product lookup, amount, log; manual fallback.
 5. **Food search** — Matvaretabellen.
@@ -53,6 +53,19 @@ MCP tools for AI assistants (journey A), starting with the feasibility spike in 
 | ChatGPT and Claude apps | Write access on personal ChatGPT plans is unconfirmed; tested after the switch | Open |
 
 Only the current and next milestone exist in GitHub. Later slices are refined when they become next.
+
+## Words
+
+| Word | Meaning | Arrives |
+|---|---|---|
+| **Entry** | One thing eaten, with its own stored values and source. | Slice 2 |
+| **Meal** | The slot an entry goes in: breakfast, lunch, dinner or snack. Not stored on its own. | Slice 2 |
+| **Day** | A date's entries, grouped by meal, with totals. | Slice 2 |
+| **Component** | One part of an entry's dish, with its own amount and values. It belongs to the entry, is edited with it, and can be entered by hand or filled from a source. | Slice 3 |
+| **Recipe** | A dish that can be made again, with its ingredients and number of portions. Logging it copies its values into an entry. | After the switch |
+| **Ingredient** | One part of a recipe, with its own amount and values. Entered by hand or filled from a source. | After the switch |
+
+A dish in the diary is an entry with components; a dish to cook again is a recipe. Editing a recipe or an ingredient never changes an entry or its components.
 
 ## Nutrition rules
 
