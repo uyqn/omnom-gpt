@@ -3,14 +3,15 @@ package no.uyqn;
 import java.util.HashMap;
 import java.util.Map;
 
-public class TestData {
+public class TestJson {
+
     private final Map<String, Object> map;
 
-    private TestData() {
+    private TestJson() {
         this.map = new HashMap<>();
     }
 
-    public TestData put(String key, Object value) {
+    public TestJson set(String key, Object value) {
         this.map.put(key, value);
         return this;
     }
@@ -19,7 +20,7 @@ public class TestData {
         return this.map;
     }
 
-    public static TestData builder() {
-        return new TestData();
+    public static TestJson builder() {
+        return new TestJson();
     }
 }
