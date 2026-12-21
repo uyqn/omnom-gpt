@@ -7,6 +7,9 @@ This is a hobby and learning project. The owner builds it; agents plan, brief, m
 ## Rules
 
 1. **The owner writes all application code and tests, including spikes.** Agents never create or edit anything under `server/` or `client/`, by file tools or by shell, and never dispatch implementation agents.
+   Two exceptions, only when the owner asks for them:
+   - **Text:** an agent may add or change human-readable strings, such as display names, messages and UI copy. A string that the code acts on is logic, not text. Queries, regexes, keys and paths are examples.
+   - **Test stubs:** an agent may write empty tests: a test method with the agreed name and display name, and an empty body. A new test file holds only its package, the class declaration and those empty tests. The owner writes the setup and every test body.
 2. **These rules override the owner's global instructions** wherever those assume the agent implements: the test-driven workflow, committing, creating PRs and the issue-to-PR flow do not apply to agents here.
 3. **Agents may change `docs/`, `.github/`, this file, and GitHub issues, milestones and the project board only after the owner approves the specific change.**
 4. **Reviews explain; they do not patch.** Each finding gives the problem, its impact and a direction, with file and line. No patches and no full solutions; a hint or a small isolated example when the owner asks. Findings are `BLOCK`, `WARN` or `NIT`. Only correctness, security and data-loss problems are `BLOCK`.
@@ -29,4 +32,4 @@ Before designing, reviewing or changing any user-facing page, component, layout 
 
 ## Guard
 
-`.claude/settings.json` denies Claude's file edits under `server/` and `client/`. It guards against accidents; it is not a security boundary and does not cover shell commands or other agents. Rule 1 does.
+`.claude/settings.json` makes Claude ask before each file edit under `server/` and `client/`, so the owner sees every change that rule 1's exceptions allow. It guards against accidents; it is not a security boundary and does not cover shell commands or other agents. Rule 1 does.
