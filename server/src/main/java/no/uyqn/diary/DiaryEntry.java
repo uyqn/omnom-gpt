@@ -29,6 +29,10 @@ class DiaryEntry {
     @Enumerated(EnumType.STRING)
     private Meal meal;
 
+    @Column(nullable = false)
+    @Enumerated(EnumType.STRING)
+    private EntrySource source;
+
     @Column
     private Double weight;
 
@@ -79,6 +83,14 @@ class DiaryEntry {
 
     public void setMeal(Meal meal) {
         this.meal = meal;
+    }
+
+    public EntrySource getSource() {
+        return source;
+    }
+
+    public void setSource(EntrySource source) {
+        this.source = source;
     }
 
     public Double getWeight() {

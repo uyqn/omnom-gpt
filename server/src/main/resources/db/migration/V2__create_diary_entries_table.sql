@@ -4,6 +4,7 @@ CREATE TABLE diary_entries
     user_id      bigint      NOT NULL,
     name         text        NOT NULL,
     meal         text        NOT NULL,
+    source       text        NOT NULL,
     weight       double precision,
     kcal         double precision,
     protein      double precision,
@@ -12,8 +13,9 @@ CREATE TABLE diary_entries
     date         date        NOT NULL,
     created_at   timestamptz NOT NULL DEFAULT now(),
 
-    CONSTRAINT user_foreign_key FOREIGN KEY (user_id) REFERENCES users (id),
+    CONSTRAINT user_foreign_key FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE,
     CONSTRAINT meal_check CHECK (meal in ('BREAKFAST', 'LUNCH', 'DINNER', 'SNACK')),
+    CONSTRAINT source_check CHECK (source in ('MANUAL')),
     CONSTRAINT positive_weight_check CHECK ( weight > 0 ),
     CONSTRAINT positive_kcal_check CHECK ( kcal >= 0 ),
     CONSTRAINT positive_protein_check CHECK ( protein >= 0 ),
@@ -21,4 +23,4 @@ CREATE TABLE diary_entries
     CONSTRAINT positive_fat_check CHECK ( fat >= 0 )
 );
 
-CREATE INDEX diary_entries_user_date ON diary_entries (user_id, date)
+CREATE INDEX diary_entries_user_date ON diary_entries (user_id, date);

@@ -27,6 +27,7 @@ class DiaryEntryRepositoryTest {
         var newEntry = new DiaryEntry(userService.currentUser().id());
         newEntry.setName("Meal: " + meal);
         newEntry.setMeal(meal);
+        newEntry.setSource(EntrySource.MANUAL);
         newEntry.setDate(LocalDate.now());
 
         repository.persist(newEntry);
