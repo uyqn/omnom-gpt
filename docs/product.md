@@ -61,6 +61,7 @@ Only the current and next milestone exist in GitHub. Later slices are refined wh
 | **Entry** | One thing eaten, with its own stored values and source. | Slice 2 |
 | **Meal** | The slot an entry goes in: breakfast, lunch, dinner or snack. Not stored on its own. | Slice 2 |
 | **Day** | A date's entries, grouped by meal, with totals. | Slice 2 |
+| **Weight** | How much of an entry was eaten, always in grams. It is optional. A serving is chosen in the form and saved as its weight in grams. Not the user's body weight, which the weight log holds. | Slice 2 |
 | **Component** | One part of an entry's dish, with its own amount and values. It belongs to the entry, is edited with it, and can be entered by hand or filled from a source. | Slice 3 |
 | **Recipe** | A dish that can be made again, with its ingredients and number of portions. Logging it copies its values into an entry. | After the switch |
 | **Ingredient** | One part of a recipe, with its own amount and values. Entered by hand or filled from a source. | After the switch |
