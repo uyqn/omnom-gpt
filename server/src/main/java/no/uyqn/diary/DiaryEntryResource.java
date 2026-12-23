@@ -1,6 +1,8 @@
 package no.uyqn.diary;
 
 import jakarta.transaction.Transactional;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotNull;
 import jakarta.ws.rs.POST;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.Produces;
@@ -23,7 +25,7 @@ class DiaryEntryResource {
     @Transactional
     @Produces(MediaType.APPLICATION_JSON)
     @ResponseStatus(RestResponse.StatusCode.CREATED)
-    public DiaryEntryPostResponse post(DiaryEntryPostRequest request) {
+    public DiaryEntryPostResponse post(@Valid @NotNull DiaryEntryPostRequest request) {
         var diaryEntry = new DiaryEntry(userService.currentUser().id());
         diaryEntry.setName(request.name());
         diaryEntry.setMeal(request.meal());
