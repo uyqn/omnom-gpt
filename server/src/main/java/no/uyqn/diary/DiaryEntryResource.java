@@ -11,7 +11,7 @@ import no.uyqn.user.UserService;
 import org.jboss.resteasy.reactive.ResponseStatus;
 import org.jboss.resteasy.reactive.RestResponse;
 
-@Path("entries")
+@Path("diary/entries")
 class DiaryEntryResource {
     private final UserService userService;
     private final DiaryEntryRepository repository;
