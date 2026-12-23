@@ -17,10 +17,10 @@ CREATE TABLE diary_entries
     CONSTRAINT meal_check CHECK (meal in ('BREAKFAST', 'LUNCH', 'DINNER', 'SNACK')),
     CONSTRAINT source_check CHECK (source in ('MANUAL')),
     CONSTRAINT positive_weight_check CHECK ( weight > 0 ),
-    CONSTRAINT positive_kcal_check CHECK ( kcal >= 0 ),
-    CONSTRAINT positive_protein_check CHECK ( protein >= 0 ),
-    CONSTRAINT positive_carbohydrate_check CHECK ( carbohydrate >= 0 ),
-    CONSTRAINT positive_fat_check CHECK ( fat >= 0 )
+    CONSTRAINT nonnegative_kcal_check CHECK ( kcal >= 0 ),
+    CONSTRAINT nonnegative_protein_check CHECK ( protein >= 0 ),
+    CONSTRAINT nonnegative_carbohydrate_check CHECK ( carbohydrate >= 0 ),
+    CONSTRAINT nonnegative_fat_check CHECK ( fat >= 0 )
 );
 
 CREATE INDEX diary_entries_user_date ON diary_entries (user_id, date);
