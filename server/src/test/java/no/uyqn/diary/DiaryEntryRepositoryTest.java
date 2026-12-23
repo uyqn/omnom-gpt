@@ -8,6 +8,7 @@ import jakarta.inject.Inject;
 import java.time.LocalDate;
 import no.uyqn.TestAsAlice;
 import no.uyqn.user.UserService;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
 
@@ -23,6 +24,7 @@ class DiaryEntryRepositoryTest {
     @TestTransaction
     @ParameterizedTest
     @EnumSource(Meal.class)
+    @DisplayName("A stored entry comes back from the database with the same meal")
     void mealRoundTrip(Meal meal) {
         var newEntry = new DiaryEntry(userService.currentUser().id());
         newEntry.setName("Meal: " + meal);
